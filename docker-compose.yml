@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  postgres_db:
+    image: postgres:16
+    container_name: agente_bd
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: agent_bd
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
